@@ -1,0 +1,69 @@
+SYNTHETIC EXAMPLE. Fictional court, parties, counsel, and facts. Contains planted errors.
+
+VIRGINIA:
+              IN THE CIRCUIT COURT OF KESTREL COUNTY
+
+DANA DOE,                                   )
+          Plaintiff,                        )
+v.                                          )     Case No. CL27-000418
+ROBIN A. ROE,                               )
+          Defendant.                        )
+
+     DEFENDANT'S ANSWERS TO PLAINTIFF'S FIRST INTERROGATORIES
+
+                         GENERAL OBJECTIONS
+
+     Defendant objects to each and every interrogatory to the extent it seeks
+information protected by the attorney-client privilege or the work product
+doctrine, is overly broad, unduly burdensome, or not reasonably calculated to
+lead to the discovery of admissible evidence. These General Objections are
+incorporated into each answer below as if fully restated.
+
+                              ANSWERS
+
+1.   Answer: Robin Alexis Roe, 41 Fictional Lane, Kestrel, Virginia 22999.
+     Date of birth: May 3, 1984.
+
+2.   Answer: On June 14, 2026, at approximately 5:40 p.m., I was traveling
+     north on Route 9 at approximately 25 miles per hour. Traffic ahead of me
+     slowed. I did not see Plaintiff's vehicle stop and was unable to avoid
+     contact with the rear of Plaintiff's vehicle.
+
+3.   Answer: No.
+
+4.   Answer: No. I glanced down at my navigation screen for a moment shortly
+     before the collision to check my next turn.
+
+5.   Answer: Discovery is ongoing. See the police report.
+
+7.   Answer: I was traveling approximately 35 miles per hour. I applied my
+     brakes as soon as I saw Plaintiff's vehicle stopping.
+
+8.   Answer: Objection. Overly broad and unduly burdensome.
+
+9.   Answer: The police report and photographs of my vehicle.
+
+10.  Answer: My counsel.
+
+
+                                        ROBIN A. ROE
+                                        By Counsel
+
+_____________________________________
+Morgan Pike, Esq. (VSB No. 99902)
+Pike & Pratt PLLC
+400 Example Street, Suite 210
+Kestrel, Virginia 22999
+(555) 010-0142
+mpike@example.com
+Counsel for Defendant
+
+
+                       CERTIFICATE OF SERVICE
+
+     I hereby certify that on February 17, 2027, a true copy of the foregoing
+was served by electronic mail upon Avery N. Sample, Esq., counsel for
+Plaintiff, at asample@example.com.
+
+                                        _____________________________
+                                        Morgan Pike, Esq.

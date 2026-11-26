@@ -1,0 +1,27 @@
+SYNTHETIC EXAMPLE. Fictional provider, patient, and charges. Contains planted errors.
+
+KESTREL VALLEY URGENT CARE
+200 Sample Road, Kestrel, Virginia 22999 | (555) 010-0190
+
+ITEMIZED PATIENT STATEMENT
+
+Patient:          Dana Doe
+Account:          KV-55120
+Statement date:   August 3, 2026
+Guarantor:        Dana Doe
+
+Date of    Service
+Service    Code      Description                                   Charge
+---------- --------- --------------------------------------------- ---------
+06/10/2026 SVC-201   Urgent care visit, established patient          $185.00
+06/13/2026 SVC-310   Urgent care visit, new patient                  $240.00
+06/13/2026 SVC-415   X-ray, cervical spine, 3 views                  $160.00
+06/13/2026 SVC-415   X-ray, cervical spine, 3 views                  $160.00
+06/20/2026 SVC-520   Follow-up visit                                 $150.00
+
+                                     Total charges:               $835.00
+                                     Payments and adjustments:      $0.00
+                                     Balance due:                 $835.00
+
+Insurance claim status: submitted 07/01/2026.
+Please remit payment within 30 days of the statement date.

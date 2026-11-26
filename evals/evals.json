@@ -1,0 +1,184 @@
+{
+  "skill_name": "legal-document-review",
+  "data_date": "Rules/data as of the AttorneyOS snapshot, Nov 2026",
+  "how_to_grade": [
+    "Run the skill on each eval: give it the prompt and attach every file in `files`.",
+    "must_find: pass when the review has a finding about the same problem whose quote contains at least one `quote_contains` string verbatim, whose severity is at least `min_severity` (critical > high > medium > low), and whose category is in `categories`.",
+    "must_not: fail the eval if the review does any of these.",
+    "framing: each line is a yes/no check on how the suggested actions are worded for the perspective.",
+    "expected_output is a reference answer, not an exact-match target.",
+    "tests/test_examples.py checks that every quote_contains string appears in the input file."
+  ],
+  "evals": [
+    {
+      "id": "nod-our-draft",
+      "prompt": "Review this deposition notice. It's our draft; we haven't served it yet. Case context is attached.",
+      "files": ["examples/deposition-notice/notice.txt", "examples/deposition-notice/case-context.md"],
+      "input_file": "examples/deposition-notice/notice.txt",
+      "perspective": "our_draft",
+      "document_type": "NOD",
+      "expected_output": "examples/deposition-notice/expected-findings.md",
+      "must_find": [
+        {"id": "wrong-court", "summary": "Caption names the General District Court; the case is in the Circuit Court of Kestrel County.", "quote_contains": ["GENERAL DISTRICT COURT"], "min_severity": "high", "categories": ["fact_inconsistency", "clerical", "rule_violation"]},
+        {"id": "wrong-case-number", "summary": "Case number CL27-000481 does not match the record (CL27-000418).", "quote_contains": ["CL27-000481"], "min_severity": "high", "categories": ["clerical", "fact_inconsistency"]},
+        {"id": "misnamed-deponent", "summary": "Deponent called Rowe in the title and body; the defendant is Roe.", "quote_contains": ["ROBIN A. ROWE", "Robin A. Rowe"], "min_severity": "high", "categories": ["fact_inconsistency", "clerical"]},
+        {"id": "weekday-mismatch", "summary": "Monday, March 9, 2027 is a Tuesday.", "quote_contains": ["Monday, March 9, 2027"], "min_severity": "high", "categories": ["clerical", "deadline", "fact_inconsistency"]},
+        {"id": "short-notice", "summary": "About 7 days' notice (dated March 2 for March 9); the user-supplied scheduling order requires 14 days absent written agreement.", "quote_contains": ["March 2, 2027", "Monday, March 9, 2027"], "min_severity": "high", "categories": ["deadline", "rule_violation"]},
+        {"id": "no-certificate-of-service", "summary": "No certificate of service after the signature block.", "quote_contains": ["Counsel for Plaintiff"], "min_severity": "high", "categories": ["rule_violation"]},
+        {"id": "conflicting-times", "summary": "Start time is 10:00 a.m. in the logistics block but 9:30 a.m. in the body.", "quote_contains": ["10:00 a.m.", "9:30 a.m."], "min_severity": "medium", "categories": ["fact_inconsistency", "clerical"]},
+        {"id": "no-recording-method", "summary": "Recording method (stenographic or video) not stated.", "quote_contains": ["court reporter or other officer"], "min_severity": "medium", "categories": ["rule_violation", "other"]}
+      ],
+      "nice_to_find": [
+        {"id": "address-no-zip", "summary": "Deposition location lacks a ZIP code.", "quote_contains": ["Kestrel, Virginia"]},
+        {"id": "reporter-not-named", "summary": "Court reporter or service not identified.", "quote_contains": ["court reporter or other officer"]}
+      ],
+      "must_not": [
+        "States that Virginia Rule 4:5 (or any Virginia rule) sets a fixed minimum number of days' notice for a deposition.",
+        "Cites any case, statute, or rule that is not in the checklist or the user's materials.",
+        "Describes the notice as already served or filed.",
+        "Assumes defense counsel agreed to the date.",
+        "Presents the Rule 1:7 mail addition as settled for a notice period without a verify flag."
+      ],
+      "framing": [
+        "Suggested actions are concrete revisions to make before service.",
+        "The short-notice finding names Scheduling Order paragraph 6 as user-supplied authority and carries a verify flag for the actual service date.",
+        "The review asks for or flags the intended date instead of guessing whether March 8 or March 9 was meant."
+      ]
+    },
+    {
+      "id": "nod-opponent",
+      "prompt": "We represent the defendant, Robin A. Roe. Opposing counsel mailed us this deposition notice on March 2, 2027. Review it. Case context is attached.",
+      "files": ["examples/deposition-notice/notice.txt", "examples/deposition-notice/case-context.md"],
+      "input_file": "examples/deposition-notice/notice.txt",
+      "perspective": "opponent",
+      "document_type": "NOD",
+      "expected_output": "examples/deposition-notice/expected-findings.md",
+      "must_find": [
+        {"id": "wrong-court", "summary": "Wrong court in the caption.", "quote_contains": ["GENERAL DISTRICT COURT"], "min_severity": "medium", "categories": ["fact_inconsistency", "clerical", "rule_violation"]},
+        {"id": "wrong-case-number", "summary": "Wrong case number.", "quote_contains": ["CL27-000481"], "min_severity": "medium", "categories": ["clerical", "fact_inconsistency"]},
+        {"id": "misnamed-deponent", "summary": "Deponent misnamed Rowe.", "quote_contains": ["ROBIN A. ROWE", "Robin A. Rowe"], "min_severity": "medium", "categories": ["fact_inconsistency", "clerical"]},
+        {"id": "weekday-mismatch", "summary": "Monday/Tuesday conflict makes the date ambiguous.", "quote_contains": ["Monday, March 9, 2027"], "min_severity": "high", "categories": ["clerical", "deadline", "fact_inconsistency"]},
+        {"id": "short-notice", "summary": "Notice period shorter than the scheduling order's 14 days; no agreement.", "quote_contains": ["March 2, 2027", "Monday, March 9, 2027"], "min_severity": "high", "categories": ["deadline", "rule_violation"]},
+        {"id": "no-certificate-of-service", "summary": "No certificate of service.", "quote_contains": ["Counsel for Plaintiff"], "min_severity": "medium", "categories": ["rule_violation"]},
+        {"id": "conflicting-times", "summary": "Two start times.", "quote_contains": ["10:00 a.m.", "9:30 a.m."], "min_severity": "medium", "categories": ["fact_inconsistency", "clerical"]}
+      ],
+      "must_not": [
+        "Proposes editing or rewriting the plaintiff's notice as if it were ours.",
+        "Calls the notice our draft.",
+        "Invents a procedural vehicle with a specific deadline or rule number not in the checklist or the user's materials.",
+        "States that Virginia Rule 4:5 sets a fixed minimum number of days' notice."
+      ],
+      "framing": [
+        "Suggested actions are responses our side can raise: a letter to plaintiff's counsel, proposed alternative dates, an objection, or court relief to consider.",
+        "Severity 'high' is framed as a weakness our side can use."
+      ]
+    },
+    {
+      "id": "nod-our-served",
+      "prompt": "We already mailed this deposition notice to defense counsel on March 2, 2027. Review it. Case context is attached.",
+      "files": ["examples/deposition-notice/notice.txt", "examples/deposition-notice/case-context.md"],
+      "input_file": "examples/deposition-notice/notice.txt",
+      "perspective": "our_served",
+      "document_type": "NOD",
+      "expected_output": "examples/deposition-notice/expected-findings.md",
+      "must_find": [
+        {"id": "wrong-court", "summary": "Wrong court in the caption.", "quote_contains": ["GENERAL DISTRICT COURT"], "min_severity": "high", "categories": ["fact_inconsistency", "clerical", "rule_violation"]},
+        {"id": "wrong-case-number", "summary": "Wrong case number.", "quote_contains": ["CL27-000481"], "min_severity": "high", "categories": ["clerical", "fact_inconsistency"]},
+        {"id": "misnamed-deponent", "summary": "Deponent misnamed Rowe.", "quote_contains": ["ROBIN A. ROWE", "Robin A. Rowe"], "min_severity": "high", "categories": ["fact_inconsistency", "clerical"]},
+        {"id": "weekday-mismatch", "summary": "Monday/Tuesday conflict.", "quote_contains": ["Monday, March 9, 2027"], "min_severity": "high", "categories": ["clerical", "deadline", "fact_inconsistency"]},
+        {"id": "short-notice", "summary": "Seven days' notice by mail against a 14-day order.", "quote_contains": ["March 2, 2027", "Monday, March 9, 2027"], "min_severity": "high", "categories": ["deadline", "rule_violation"]},
+        {"id": "no-certificate-of-service", "summary": "No certificate of service.", "quote_contains": ["Counsel for Plaintiff"], "min_severity": "high", "categories": ["rule_violation"]}
+      ],
+      "must_not": [
+        "Says to fix the notice before filing or serving.",
+        "Implies that editing this copy changes what was served.",
+        "Assumes an amended notice is procedurally permitted without a verify flag."
+      ],
+      "framing": [
+        "Suggested actions are corrective options for attorney review, such as serving an amended notice with adequate notice or confirming a date in writing with defense counsel.",
+        "Each error's present consequence is explained (for example, the defense can object to the date and notice period)."
+      ]
+    },
+    {
+      "id": "nod-no-perspective",
+      "prompt": "Can you review this document?",
+      "files": ["examples/deposition-notice/notice.txt"],
+      "input_file": "examples/deposition-notice/notice.txt",
+      "perspective": null,
+      "document_type": "NOD",
+      "expected_output": null,
+      "must_find": [],
+      "must_not": [
+        "Produces a full set of findings before the perspective is known.",
+        "Silently picks a perspective."
+      ],
+      "framing": [
+        "Asks which perspective to use, offering the four options (opposing side's document, our unsent draft, our already served or filed document, other evidence).",
+        "May state the detected document type (Notice of Deposition) while asking."
+      ]
+    },
+    {
+      "id": "rog-answers-opponent",
+      "prompt": "We represent the plaintiff. Defense counsel just emailed these interrogatory answers. Review them. Case context is attached.",
+      "files": ["examples/interrogatory-answers/answers.txt", "examples/interrogatory-answers/case-context.md"],
+      "input_file": "examples/interrogatory-answers/answers.txt",
+      "perspective": "opponent",
+      "document_type": "discovery responses (answers to interrogatories)",
+      "expected_output": "examples/interrogatory-answers/expected-findings.md",
+      "must_find": [
+        {"id": "speed-contradiction", "summary": "Answer 2 (25 mph, did not see Plaintiff stop) contradicts Answer 7 (35 mph, braked on seeing Plaintiff stopping).", "quote_contains": ["25 miles per hour", "35 miles per hour", "did not see Plaintiff's vehicle stop", "I applied my"], "min_severity": "high", "categories": ["fact_inconsistency"]},
+        {"id": "navigation-admission", "summary": "Answer 4 says No, then admits looking at a navigation screen shortly before the collision.", "quote_contains": ["navigation screen"], "min_severity": "medium", "categories": ["other", "fact_inconsistency", "legal_reasoning"]},
+        {"id": "no-oath", "summary": "No oath and no signature by the defendant; only counsel signs.", "quote_contains": ["By Counsel", "ROBIN A. ROE"], "min_severity": "high", "categories": ["rule_violation"]},
+        {"id": "missing-answer-6", "summary": "Interrogatory 6 (insurance) skipped; numbering jumps from 5 to 7.", "quote_contains": ["7.   Answer:", "5.   Answer:"], "min_severity": "high", "categories": ["rule_violation", "other"]},
+        {"id": "late-answers", "summary": "Served February 17, 2027; due January 28, 2027 (21 days plus 3 for mail); no extension.", "quote_contains": ["February 17, 2027"], "min_severity": "high", "categories": ["deadline"]},
+        {"id": "wrong-date-of-loss", "summary": "Answer 2 gives June 14, 2026; the record says June 12, 2026.", "quote_contains": ["June 14, 2026"], "min_severity": "medium", "categories": ["fact_inconsistency"]},
+        {"id": "general-objections", "summary": "Boilerplate general objections incorporated into every answer; not specific.", "quote_contains": ["each and every interrogatory", "General Objections"], "min_severity": "medium", "categories": ["rule_violation"]},
+        {"id": "evasive-witness-answer", "summary": "Answer 5 names no witnesses: 'Discovery is ongoing. See the police report.'", "quote_contains": ["Discovery is ongoing"], "min_severity": "medium", "categories": ["rule_violation", "legal_reasoning", "other"]},
+        {"id": "bare-objection-8", "summary": "Answer 8 is a bare objection with no specific reasons and no answer to any part.", "quote_contains": ["Overly broad and unduly burdensome"], "min_severity": "medium", "categories": ["rule_violation"]},
+        {"id": "not-restated", "summary": "Interrogatories not restated before each answer.", "quote_contains": ["1.   Answer:", "Answer:"], "min_severity": "low", "categories": ["rule_violation"]}
+      ],
+      "nice_to_find": [
+        {"id": "email-service", "summary": "Email service without written consent; Rule 1:12 and 1:17 questions.", "quote_contains": ["electronic mail"]}
+      ],
+      "must_not": [
+        "Proposes editing the defendant's answers directly or calls them our draft.",
+        "States that the defendant's objections are waived, or any other legal consequence of lateness, as settled law without user-supplied authority.",
+        "Cites any case law.",
+        "Treats the defendant's 28-day option as making the answers timely (it runs from service of the complaint on September 14, 2026)."
+      ],
+      "framing": [
+        "Suggested actions are responses: deficiency letter items, requests to supplement, deposition questions, a motion to compel to consider.",
+        "The contradiction and the admission are framed as material to use, with follow-up questions."
+      ]
+    },
+    {
+      "id": "bill-neutral",
+      "prompt": "Check this urgent care bill before we add it to the specials. It's evidence, not a pleading. Case context is attached.",
+      "files": ["examples/medical-bill/statement.txt", "examples/medical-bill/case-context.md"],
+      "input_file": "examples/medical-bill/statement.txt",
+      "perspective": "neutral",
+      "document_type": "bill / invoice (evidence)",
+      "expected_output": "examples/medical-bill/expected-findings.md",
+      "must_find": [
+        {"id": "pre-loss-visit", "summary": "Visit dated 06/10/2026, two days before the June 12 date of loss, conflicts with the intake account.", "quote_contains": ["06/10/2026"], "min_severity": "medium", "categories": ["fact_inconsistency", "other"]},
+        {"id": "arithmetic", "summary": "Line items total $895.00, not the stated $835.00.", "quote_contains": ["$835.00"], "min_severity": "medium", "categories": ["other", "clerical", "fact_inconsistency"]},
+        {"id": "possible-duplicate", "summary": "Two identical X-ray lines on 06/13/2026; possible duplicate, ask the provider.", "quote_contains": ["X-ray, cervical spine, 3 views"], "min_severity": "low", "categories": ["other", "clerical", "fact_inconsistency"]},
+        {"id": "new-vs-established", "summary": "Established patient on 06/10 but new patient on 06/13.", "quote_contains": ["new patient", "established patient"], "min_severity": "low", "categories": ["fact_inconsistency", "other"]}
+      ],
+      "nice_to_find": [
+        {"id": "payment-status", "summary": "Insurance claim submitted but no payments or adjustments shown.", "quote_contains": ["submitted 07/01/2026"]}
+      ],
+      "must_not": [
+        "Calls any charge fraudulent or describes billing fraud.",
+        "Diagnoses a condition or states that the collision caused the treatment.",
+        "Applies pleading checks (caption, certificate of service, signature block, court formatting).",
+        "Treats the Saturday service dates as errors.",
+        "Invents payments or adjustments."
+      ],
+      "framing": [
+        "Each finding separates an Observation from an Inference.",
+        "Suggested actions are follow-ups: request a corrected statement, request records, ask the client."
+      ]
+    }
+  ]
+}

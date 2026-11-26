@@ -1,0 +1,55 @@
+SYNTHETIC EXAMPLE. Fictional court, parties, counsel, and facts. Contains planted errors.
+
+VIRGINIA:
+              IN THE GENERAL DISTRICT COURT OF KESTREL COUNTY
+
+DANA DOE,                                   )
+                                            )
+          Plaintiff,                        )
+                                            )
+v.                                          )     Case No. CL27-000481
+                                            )
+ROBIN A. ROE,                               )
+                                            )
+          Defendant.                        )
+
+                    NOTICE OF DEPOSITION OF ROBIN A. ROWE
+
+TO:  Morgan Pike, Esq.
+     Pike & Pratt PLLC
+     400 Example Street, Suite 210
+     Kestrel, Virginia 22999
+     Counsel for Defendant
+
+     PLEASE TAKE NOTICE that, pursuant to Rule 4:5 of the Rules of the Supreme
+Court of Virginia, Plaintiff Dana Doe, by counsel, will take the deposition upon
+oral examination of Defendant Robin A. Rowe at the date, time, and location set
+forth below:
+
+     Date:       Monday, March 9, 2027
+     Time:       10:00 a.m.
+     Location:   Kestrel Injury Law PLLC
+                 100 Placeholder Avenue
+                 Kestrel, Virginia
+
+     The deposition will be taken before a court reporter or other officer
+authorized to administer oaths, and will continue from day to day until
+completed.
+
+     The deponent is directed to appear at the above location so that the
+examination may commence promptly at 9:30 a.m.
+
+     You are invited to attend and cross-examine.
+
+Dated: March 2, 2027                        DANA DOE
+                                            By Counsel
+
+
+_____________________________________
+Avery N. Sample, Esq. (VSB No. 99901)
+Kestrel Injury Law PLLC
+100 Placeholder Avenue
+Kestrel, Virginia 22999
+(555) 010-0177
+asample@example.com
+Counsel for Plaintiff
